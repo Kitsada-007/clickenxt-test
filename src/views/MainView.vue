@@ -44,7 +44,7 @@ function onLogout(): void {
       class="offcanvas offcanvas-start d-md-none"
       :class="{ show: drawerOpen, 'd-block': drawerOpen }"
       tabindex="-1"
-      :style="{ visibility: drawerOpen ? 'visible' : 'hidden' }"
+      :style="{ visibility: drawerOpen ? 'visible' : 'hidden', zIndex: 1055 }"
     >
       <div class="offcanvas-header border-bottom">
         <h5 class="offcanvas-title fw-bold">Menu</h5>

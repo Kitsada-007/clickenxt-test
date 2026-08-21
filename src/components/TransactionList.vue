@@ -158,7 +158,48 @@ function confirmDelete(): void {
       </small>
     </div>
 
-    <div class="table-responsive">
+    <!-- Mobile: Card list -->
+    <div class="d-md-none mb-3">
+      <p
+        v-if="filteredTransactions.length === 0"
+        class="text-center text-secondary py-4 mb-0"
+      >
+        {{
+          account.transactionCount === 0
+            ? 'ยังไม่มีรายการฝาก-ถอน เริ่มทำรายการได้ที่เมนู Deposit / Withdraw'
+            : 'ไม่พบรายการที่ตรงตามตัวกรอง'
+        }}
+      </p>
+
+      <div v-for="tx in pagedTransactions" :key="tx.id" class="card shadow-sm mb-2">
+        <div class="card-body py-2 px-3">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <small class="text-secondary">{{ formatDateTime(tx.datetime) }}</small>
+            <small :class="tx.type === 'deposit' ? 'text-success fw-bold' : 'text-danger fw-bold'">
+              {{ tx.type === 'deposit' ? 'ฝาก' : 'ถอน' }}
+            </small>
+          </div>
+          <div class="d-flex justify-content-between align-items-center gap-2 mt-1">
+            <span class="fw-bold">{{ formatMoney(tx.amount) }} บาท</span>
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn btn-dark fw-semibold" @click="openEdit(tx)">
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-dark fw-semibold"
+                @click="openDelete(tx)"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop: Table -->
+    <div class="table-responsive d-none d-md-block">
       <table class="table table-bordered table-hover align-middle mb-3">
         <thead class="table-light">
           <tr>
